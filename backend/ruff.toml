@@ -1,0 +1,22 @@
+# Ruff 配置：Python 代码风格与静态检查（对齐赛题「遵循主流代码规范」要求）。
+# 运行：ruff check . / ruff format --check .
+
+target-version = "py311"
+line-length = 110
+extend-exclude = [".venv", "data", "__pycache__"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
+ignore = [
+  "E501",    # 行宽由 line-length 统一约束，提示性字符串不强制换行
+  "B008",    # FastAPI 的 Depends/Query 默认参数属于框架惯例
+  "SIM108",  # 长条件用 if/else 可读性更好
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

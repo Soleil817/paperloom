@@ -1,0 +1,442 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ 设计令牌
+   默认「深海军蓝」：近黑靛蓝底 + 雾灰字 + 冰蓝强调 + 发丝线。
+   浅色「雾灰」主题通过 data-theme="light" 切换（排版与间距完全一致）。
+   辅助色取自同一套低饱和色板：橄榄绿（成功）、卡其（警示）、赭红（错误）。
+   视觉层次只靠字阶、字重、留白与分隔线建立，不用渐变与重阴影。 */
+:root {
+  --paper: #060a1a;
+  --paper-raised: #0d1730;
+  --paper-sunken: #04070f;
+  --ink: #d4d5d8;
+  --ink-muted: #9e9da1;
+  --ink-faint: #6e7480;
+  --rule: #18243d;
+  --rule-strong: #2e4062;
+  --accent: #89a3d1;
+  --accent-strong: #a9bfe3;
+  --accent-soft: #0e1a33;
+  --accent-line: rgba(137, 163, 209, 0.34);
+  --accent-wash: rgba(137, 163, 209, 0.09);
+  --accent-wash-strong: rgba(137, 163, 209, 0.17);
+  --on-accent: #060a1a;
+  --ok: #8fa37e;
+  --ok-wash: rgba(143, 163, 126, 0.12);
+  --ok-line: rgba(143, 163, 126, 0.36);
+  --warn: #b99a5e;
+  --warn-line: rgba(185, 154, 94, 0.38);
+  --err: #b4694f;
+  --err-line: rgba(180, 105, 79, 0.38);
+  --run: #89a3d1;
+  --mark: rgba(137, 163, 209, 0.28);
+  --mark-strong: rgba(137, 163, 209, 0.45);
+  --code-bg: #070c1b;
+  --sheet-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 48px rgba(0, 0, 0, 0.55);
+  --scrollbar: #1d2a46;
+  --scrollbar-hover: #33456a;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC",
+    "Source Han Serif SC", "Noto Serif SC", SimSun, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Source Han Sans SC", "Noto Sans SC", Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+[data-theme="light"] {
+  --paper: #e9eaec;
+  --paper-raised: #f7f8f9;
+  --paper-sunken: #dee0e4;
+  --ink: #192c54;
+  --ink-muted: #516880;
+  --ink-faint: #808d9f;
+  --rule: #d3d6db;
+  --rule-strong: #b4bac4;
+  --accent: #415e88;
+  --accent-strong: #192c54;
+  --accent-soft: #dee6f2;
+  --accent-line: rgba(65, 94, 136, 0.26);
+  --accent-wash: rgba(65, 94, 136, 0.08);
+  --accent-wash-strong: rgba(65, 94, 136, 0.14);
+  --on-accent: #f7f8f9;
+  --ok: #50574a;
+  --ok-wash: rgba(80, 87, 74, 0.08);
+  --ok-line: rgba(80, 87, 74, 0.32);
+  --warn: #7b7151;
+  --warn-line: rgba(123, 113, 81, 0.34);
+  --err: #81432e;
+  --err-line: rgba(129, 67, 46, 0.34);
+  --run: #415e88;
+  --mark: rgba(137, 163, 209, 0.35);
+  --mark-strong: rgba(137, 163, 209, 0.55);
+  --code-bg: #f2f3f5;
+  --sheet-shadow: 0 1px 2px rgba(25, 44, 84, 0.06), 0 10px 30px rgba(25, 44, 84, 0.08);
+  --scrollbar: #c7cbd1;
+  --scrollbar-hover: #afb5be;
+}
+
+@layer base {
+  html {
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--mark-strong);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border: 2px solid var(--paper);
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* 区块标题：小号大写字母 + 字距，学术期刊目录的观感 */
+  .label-caps {
+    @apply font-mono text-3xs uppercase tracking-[0.16em] text-ink-faint;
+  }
+
+  .hairline {
+    @apply border-0 border-t border-rule;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-rule px-1.5 py-0.5 font-mono text-2xs leading-none text-ink-muted;
+  }
+
+  .chip-accent {
+    @apply bg-accent-soft text-accent;
+    border-color: var(--accent-line);
+  }
+
+  .chip-ok {
+    @apply text-ok;
+    border-color: var(--ok-line);
+  }
+
+  .chip-warn {
+    @apply text-warn;
+    border-color: var(--warn-line);
+  }
+
+  .chip-err {
+    @apply text-err;
+    border-color: var(--err-line);
+  }
+
+  .dot {
+    @apply inline-block h-[5px] w-[5px] shrink-0 rounded-full;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded border border-rule bg-raised px-2.5 py-1 text-[12px] text-ink transition-colors hover:border-rule-strong hover:bg-sunken disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent hover:border-accent-strong hover:bg-accent-strong;
+    color: var(--on-accent);
+  }
+
+  .btn-quiet {
+    @apply border-transparent bg-transparent text-ink-muted hover:bg-sunken hover:text-ink;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-6 w-6 items-center justify-center rounded-sm border border-rule bg-raised font-mono text-[11px] text-ink-muted transition-colors hover:border-rule-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .field {
+    @apply w-full rounded border border-rule bg-raised px-2 py-1 text-[12.5px] outline-none placeholder:text-ink-faint;
+  }
+
+  .field:focus {
+    border-color: var(--accent);
+  }
+
+  .tab {
+    @apply relative flex-1 cursor-pointer border-b border-transparent px-1 pb-1.5 pt-1 text-center text-[12px] text-ink-faint transition-colors hover:text-ink;
+  }
+
+  .tab-active {
+    @apply border-b-accent text-ink;
+  }
+
+  .card {
+    @apply rounded border border-rule bg-raised;
+  }
+
+  .link-quiet {
+    @apply border-b border-dotted border-rule-strong text-ink-muted transition-colors hover:border-ink hover:text-ink;
+  }
+
+  /* PDF 纸片：暗底上让页面像一张浮起的纸 */
+  .sheet {
+    border: 1px solid var(--rule-strong);
+    background: #ffffff;
+    box-shadow: var(--sheet-shadow);
+  }
+
+  /* PDF 覆盖层：默认不可见的 bbox 命中区，hover 时显出极淡底色 */
+  .bbox {
+    @apply absolute cursor-default border border-transparent transition-colors;
+  }
+
+  .bbox:hover {
+    background: var(--accent-wash);
+    border-color: var(--accent-line);
+  }
+
+  .bbox[data-type="heading"]:hover {
+    background: var(--accent-wash-strong);
+  }
+
+  .bbox[data-type="figure"]:hover,
+  .bbox[data-type="table"]:hover {
+    background: var(--ok-wash);
+    border-color: var(--ok-line);
+  }
+
+  .bbox-active,
+  .bbox-active:hover {
+    background: var(--mark);
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--mark-strong);
+  }
+
+  /* 正文引用锚点：[12] 这类标记单独成命中区，点击直达参考文献条目 */
+  .cite-anchor {
+    @apply absolute cursor-pointer border-b border-dashed bg-transparent p-0;
+    border-color: var(--accent-line);
+  }
+
+  /* 标记本身只有几个点宽，用伪元素把命中区外扩到易点击 */
+  .cite-anchor::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
+  .cite-anchor:hover,
+  .cite-anchor:focus-visible {
+    background: var(--accent-wash-strong);
+    border-bottom-color: var(--accent);
+    outline: none;
+  }
+}
+
+/* ------------------------------------------------------------------ Markdown
+   对话回答与引用原文都用同一套排版：正文 13px、行高 1.7、标题衬线。 */
+.md {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.md > *:first-child {
+  margin-top: 0;
+}
+
+.md > *:last-child {
+  margin-bottom: 0;
+}
+
+.md p {
+  margin: 0.55em 0;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  margin: 1em 0 0.4em;
+  font-size: 14px;
+}
+
+.md h1 {
+  font-size: 15.5px;
+}
+
+.md ul,
+.md ol {
+  margin: 0.5em 0;
+  padding-left: 1.25em;
+}
+
+.md ul {
+  list-style: disc;
+}
+
+.md ol {
+  list-style: decimal;
+}
+
+.md li {
+  margin: 0.25em 0;
+}
+
+.md li::marker {
+  color: var(--ink-faint);
+}
+
+.md strong {
+  font-weight: 600;
+}
+
+.md a {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.md code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  background: var(--paper-sunken);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.05em 0.3em;
+}
+
+.md pre {
+  margin: 0.7em 0;
+  padding: 9px 11px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.md pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.md blockquote {
+  margin: 0.7em 0;
+  padding: 0.1em 0 0.1em 0.85em;
+  border-left: 2px solid var(--accent-line);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.md table {
+  width: 100%;
+  margin: 0.7em 0;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.md th,
+.md td {
+  border: 1px solid var(--rule);
+  padding: 4px 7px;
+  text-align: left;
+}
+
+.md th {
+  background: var(--paper-sunken);
+  font-weight: 600;
+}
+
+.md hr {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.md .katex-display {
+  margin: 0.6em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.md .katex {
+  font-size: 1.02em;
+}
+
+/* mermaid 渲染结果：去掉自带背景，缩放到面板宽度 */
+.mermaid-block svg {
+  max-width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+.aria-hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
