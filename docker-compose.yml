@@ -1,0 +1,33 @@
+services:
+  backend:
+    build: ./backend
+    container_name: paperloom-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      DATA_DIR: /app/data
+      PDF_DIR: /app/pdf
+      CORS_ORIGINS: "*"
+    volumes:
+      - paperloom-data:/app/data
+      - ./pdf:/app/pdf:ro
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE: http://localhost:8000
+    container_name: paperloom-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  paperloom-data:

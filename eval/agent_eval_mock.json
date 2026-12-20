@@ -1,0 +1,237 @@
+{
+  "generated_at": "2026-12-13T13:21:43",
+  "mode": "mock",
+  "llm_model": "deepseek-chat",
+  "embedding_mode": "hash",
+  "cases": [
+    {
+      "id": "ms_defects4j",
+      "question": "What mutation score does MTP report on Defects4J?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 8,
+      "keyword_hits": [
+        "0.81"
+      ],
+      "expected_keywords": [
+        "0.81"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：On 12 real-world projects from Defects4J, MTP achieves a mutation score of 0.81 while executing only 34% of the original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（4 Experiments）：We evaluate MTP on 12 projects from Defects4J. Table 1 reports the mutation score and APFD at a 40% execution budget. Table 1: Mutation score and APFD at a 40% execution budget. Proj Tests Budget MS APFD Lang 34% 0.83 0.78 Chart 36% 0.79 0.74 Closure 31% 0.81…\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（4 Experiments > 4.1 Results）：Proj Tests Budget MS APFD Lang 34% 0.83 0.78 Chart 36% 0.79 0.74 Closure 31% 0.81 0.80 Math 35% 0.82 0.77\nMTP reports a mutation score of 0.81 on Defects4J at a 34% budget, while the coverage-based baseline reaches 0.69 and random ordering reaches 0.52. The i…\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1-2（7 Future Work）：Another direction is to predict mutation score from static embeddings, avoiding mutant generation entirely. We also leave the study of flaky-test-aware scheduling to future work.\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：We argue that mutation score is a more faithful proxy for fault-detection capability than statement coverage, because it rewards tests that actually detect behavioural changes. Our approach, MTP, ranks tests by a mutation-aware score that is updated increment…\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：What mutation score does MTP report on Defects4J?）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。"
+    },
+    {
+      "id": "budget_ratio",
+      "question": "What percentage of the original test suite does MTP execute?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 5,
+      "keyword_hits": [
+        "34%"
+      ],
+      "expected_keywords": [
+        "34%",
+        "34 %"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：e original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\ndetected (APFD). Continuous integration (CI) pipelines execute large regression suites for every commit. In the 12 open-source Java projects we studied, a …\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：On 12 real-world projects from Defects4J, MTP achieves a mutation score of 0.81 while executing only 34% of the original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：ng only 34% of the original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\ndetected (APFD).\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（3 Method > 3.1 Budgeted Scheduling）：The scheduler selects tests greedily until the time budget is exhausted, then appends the remaining suite in original order to preserve completeness.\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（4 Experiments）：reedily until the time budget is exhausted, then appends the remaining suite in original order to preserve completeness. We evaluate MTP on 12 projects from Defects4J. Table 1 reports the mutation score and APFD at a 40% execution budget. Table 1: Mutation sc…\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：What percentage of the original test suite does MTP execute?）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。"
+    },
+    {
+      "id": "apfd_gain",
+      "question": "How much does APFD improve over coverage-based baselines?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 5,
+      "keyword_hits": [
+        "17.4"
+      ],
+      "expected_keywords": [
+        "17.4"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：ng only 34% of the original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\ndetected (APFD).\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：e original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\ndetected (APFD). Continuous integration (CI) pipelines execute large regression suites for every commit. In the 12 open-source Java projects we studied, a …\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：On 12 real-world projects from Defects4J, MTP achieves a mutation score of 0.81 while executing only 34% of the original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（4 Experiments > 4.1 Results）：Proj Tests Budget MS APFD Lang 34% 0.83 0.78 Chart 36% 0.79 0.74 Closure 31% 0.81 0.80 Math 35% 0.82 0.77\nMTP reports a mutation score of 0.81 on Defects4J at a 34% budget, while the coverage-based baseline reaches 0.69 and random ordering reaches 0.52. The i…\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（2 Related Work）：Coverage-based prioritization orders tests by the number of newly covered statements [2][7]. Rothermel et al. show that total statement coverage is effective for small programs but scales poorly for long-running suites [2]. Learning-based prioritization train…\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：How much does APFD improve over coverage-based baselines?）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。"
+    },
+    {
+      "id": "mutation_tool",
+      "question": "Which tool is used to generate mutants in the method section?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 5,
+      "keyword_hits": [
+        "PIT"
+      ],
+      "expected_keywords": [
+        "PIT"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（3 Method）：For each impacted class, we generate mutants with the PIT tool and compute the mutation score of every test case. The ranking score is defined as: score(t) = alpha * MS(t, C) + beta * Fail(t) + gamma * Cost(t)^(-1)\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.2（References）：PIT: A Practical Mutation Testing Tool for Java. In Proc. ISSTA, 2016. [5] S. Yoo, M. Harman. Regression Testing Minimization, Selection and Prioritization: A Survey. STVR, 2012. [6] M. Papadakis, M. Kintis, J. Zhang. Mutation Testing Advances: An Analysis an…\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1-2（7 Future Work）：Mutation generation adds 11% wall-clock overhead to the build, which we consider acceptable for nightly builds. We plan to extend MTP to Python projects using mutmut and to evaluate cross-language transfer of the ranking model. Another direction is to predict…\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（4 Experiments > 4.1 Results）：Proj Tests Budget MS APFD Lang 34% 0.83 0.78 Chart 36% 0.79 0.74 Closure 31% 0.81 0.80 Math 35% 0.82 0.77\nMTP reports a mutation score of 0.81 on Defects4J at a 34% budget, while the coverage-based baseline reaches 0.69 and random ordering reaches 0.52. The i…\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（5 Threats to Validity）：on shows that removing the cost term decreases APFD by 6.2%, confirming that execution time must be modelled explicitly. Our evaluation covers Java projects only; generalization to Python and JavaScript requires different mutation operators. Mutation generati…\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：Which tool is used to generate mutants in the method sectio…）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。"
+    },
+    {
+      "id": "three_stages",
+      "question": "What are the three stages of the MTP approach?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 5,
+      "keyword_hits": [
+        "change-impact",
+        "mutation",
+        "budgeted"
+      ],
+      "expected_keywords": [
+        "change-impact",
+        "mutation",
+        "budgeted"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（3 Method）：| 0.78 |\n| Chart | 2205 | 36% | 0.79 | 0.74 |\n| Closure | 7920 | 31% | 0.81 | 0.80 |\n| Math | 4021 | 35% | 0.82 | 0.77 |\nMTP operates in three stages: change-impact analysis, mutation-aware scoring, and budgeted scheduling. Given a commit, we first compute th…\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：Our approach, MTP, ranks tests by a mutation-aware score that is updated incrementally after each build.\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：Our approach, MTP, ranks tests by a mutation-aware score that is updated incrementally after each build.\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：We present MTP, a mutation-guided test prioritization approach that ranks test cases by their historical fault-detection capability measured with mutation score. MTP combines change-impact analysis with a lightweight learned ranking model, and it runs within …\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.2（6 Conclusion）：MTP ranks regression tests by mutation-aware scores and executes one third of the suite while detecting most faults earlier. The approach integrates into existing CI pipelines without extra infrastructure.\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：What are the three stages of the MTP approach?）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。"
+    },
+    {
+      "id": "table_to_tikz",
+      "question": "Convert the table in this paper to TikZ.",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [
+        "tikz"
+      ],
+      "sources": 8,
+      "latency_ms": 4,
+      "keyword_hits": [],
+      "expected_keywords": [],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（4 Experiments）：Table 1 reports the mutation score and APFD at a 40% execution budget. Table 1: Mutation score and APFD at a 40% execution budget. Proj Tests Budget MS APFD Lang 34% 0.83 0.78 Chart 36% 0.79 0.74 Closure 31% 0.81 0.80 Math 35% 0.82 0.77\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（4 Experiments > 4.1 Results）：Proj Tests Budget MS APFD Lang 34% 0.83 0.78 Chart 36% 0.79 0.74 Closure 31% 0.81 0.80 Math 35% 0.82 0.77\nMTP reports a mutation score of 0.81 on Defects4J at a 34% budget, while the coverage-based baseline reaches 0.69 and random ordering reaches 0.52. The i…\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（5 Threats to Validity）：on shows that removing the cost term decreases APFD by 6.2%, confirming that execution time must be modelled explicitly. Our evaluation covers Java projects only; generalization to Python and JavaScript requires different mutation operators. Mutation generati…\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1-2（7 Future Work）：Mutation generation adds 11% wall-clock overhead to the build, which we consider acceptable for nightly builds. We plan to extend MTP to Python projects using mutmut and to evaluate cross-language transfer of the ranking model. Another direction is to predict…\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（2 Related Work）：Our approach, MTP, ranks tests by a mutation-aware score that is updated incrementally after each build. Coverage-based prioritization orders tests by the number of newly covered statements [2][7]. Rothermel et al. show that total statement coverage is effect…\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：Convert the table in this paper to TikZ.）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。\n\n> 已生成可视化产物：tikz（见右侧产物面板，可直接复制 Mermaid / TikZ 源码）。"
+    },
+    {
+      "id": "version_diff",
+      "question": "Are these submissions the same paper? What changed between versions?",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 25,
+      "keyword_hits": [
+        "future work"
+      ],
+      "expected_keywords": [
+        "future work",
+        "reference",
+        "version"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：Existing approaches rely on code coverage [2], historical failure records [5], or textual similarity between tests and changed code [7]. These signals degrade when the test suite is refactored or when the change set touches configuration files.\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（2 Related Work）：Our approach, MTP, ranks tests by a mutation-aware score that is updated incrementally after each build. Coverage-based prioritization orders tests by the number of newly covered statements [2][7]. Rothermel et al. show that total statement coverage is effect…\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：Wei Zhang, Lin Chen, and Haoran Liu - School of Software, Example University\nRegression test suites in evolving Java projects grow faster than the time budget available for continuous integration. We present MTP, a mutation-guided test prioritization approach…\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（3 Method > 3.1 Budgeted Scheduling）：The ranking score is defined as: score(t) = alpha * MS(t, C) + beta * Fail(t) + gamma * Cost(t)^(-1)\nwhere MS(t, C) is the mutation score of test t on impacted classes C, Fail(t) is the historical failure frequency, and Cost(t) is the average execution time. …\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1-2（7 Future Work）：Mutation generation adds 11% wall-clock overhead to the build, which we consider acceptable for nightly builds. We plan to extend MTP to Python projects using mutmut and to evaluate cross-language transfer of the ranking model. Another direction is to predict…\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：Are these submissions the same paper? What changed between …）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。\n\n**Agent 结构化洞察**\n- 扫描 2 篇，识别 1 个同源副本。\n- 主版本《Mutation-Guided Test Prioritization for Evolving …》存在 1 个同源副本。\n- 与《Mutation-Guided Test Prioritization for…》的差异：参考文献 -3 条；缺失章节：7 Future Work"
+    },
+    {
+      "id": "future_work",
+      "question": "Extract and deduplicate the future work statements in these papers.",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 3,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 17,
+      "keyword_hits": [
+        "python",
+        "mutmut",
+        "flaky"
+      ],
+      "expected_keywords": [
+        "python",
+        "mutmut",
+        "flaky"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.2（6 Conclusion）：We also leave the study of flaky-test-aware scheduling to future work. MTP ranks regression tests by mutation-aware scores and executes one third of the suite while detecting most faults earlier. The approach integrates into existing CI pipelines without extr…\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（2 Related Work）：Coverage-based prioritization orders tests by the number of newly covered statements [2][7]. Rothermel et al. show that total statement coverage is effective for small programs but scales poorly for long-running suites [2]. Learning-based prioritization train…\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1-2（7 Future Work）：We also leave the study of flaky-test-aware scheduling to future work.\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：e original test suite, improving over coverage-based baselines by 17.4% in average percentage of faults\ndetected (APFD). Continuous integration (CI) pipelines execute large regression suites for every commit. In the 12 open-source Java projects we studied, a …\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（3 Method > 3.1 Budgeted Scheduling）：The ranking score is defined as: score(t) = alpha * MS(t, C) + beta * Fail(t) + gamma * Cost(t)^(-1)\nwhere MS(t, C) is the mutation score of test t on impacted classes C, Fail(t) is the historical failure frequency, and Cost(t) is the average execution time. …\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：Extract and deduplicate the future work statements in these…）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。\n\n**Agent 结构化洞察**\n- 扫描 2 篇，识别 1 个同源副本。\n- 主版本《Mutation-Guided Test Prioritization for Evolving …》存在 1 个同源副本。\n- 与《Mutation-Guided Test Prioritization for…》的差异：参考文献 -3 条；缺失章节：7 Future Work\n- 共提炼 2 条，聚类为 2 个研究方向。\n- [p.1] We plan to extend MTP to Python projects using mutmut and to evaluate cross-language transfer of th…\n- [p.1] We also leave the study of flaky-test-aware scheduling to future work."
+    },
+    {
+      "id": "graph_bridge",
+      "question": "Build the citation graph and tell me which reference is the bridge paper.",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.833,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [
+        "graph"
+      ],
+      "sources": 8,
+      "latency_ms": 17,
+      "keyword_hits": [
+        "citation",
+        "pagerank",
+        "reference"
+      ],
+      "expected_keywords": [
+        "citation",
+        "pagerank",
+        "betweenness",
+        "reference",
+        "bridge"
+      ],
+      "answer": "**基于检索原文的回答（离线抽取模式）**\n\n- `[S1]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（Abstract）：MTP combines change-impact analysis with a lightweight learned ranking model, and it runs within the build pipeline without additional infrastructure. On 12 real-world projects from Defects4J, MTP achieves a mutation score of 0.81 while executing only 34% of …\n- `[S2]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1-2（6 Conclusion）：Mutation generation adds 11% wall-clock overhead to the build, which we consider acceptable for nightly builds. MTP ranks regression tests by mutation-aware scores and executes one third of the suite while detecting most faults earlier. The approach integrate…\n- `[S3]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（5 Threats to Validity）：Mutation generation adds 11% wall-clock overhead to the build, which we consider acceptable for nightly builds.\n- `[S4]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：Our approach, MTP, ranks tests by a mutation-aware score that is updated incrementally after each build.\n- `[S5]` 《Mutation-Guided Test Prioritization for Evolving Java Projects》p.1（1 Introduction）：Our approach, MTP, ranks tests by a mutation-aware score that is updated incrementally after each build.\n\n> 说明：当前未配置 `LLM_API_KEY`，按抗幻觉策略直接回放原文（问题：Build the citation graph and tell me which reference is the…）。配置 DeepSeek / Qwen / GPT 等 OpenAI 兼容密钥后，将自动切换为大模型综述，并保留同样的 [S#] 溯源标注。\n\n**Agent 结构化洞察**\n- 本次图谱覆盖 2 篇种子论文、10 篇参考文献，共 20 条引用关系。\n- PageRank 最高的种子文献：《Mutation-Guided Test Prioritization for Evolving Java Proje…》（0.0861，角色：跨领域枢纽）。\n- 共被引次数最多的基石文献：《Prioritizing Test Cases for Regression …》(被引 2 次)；《Defects4J: A Database of Existing Faults》(被引 2 次)；《PIT: A Practical Mutation Testing Tool …》(被引 2 次)，可作为领域必读入口。\n\n> 已生成可视化产物：graph（见右侧产物面板，可直接复制 Mermaid / TikZ 源码）。"
+    },
+    {
+      "id": "refusal_unknown",
+      "question": "What is the stock price of Example University in 2026?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.0,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 0,
+      "latency_ms": 4,
+      "keyword_hits": [],
+      "expected_keywords": [],
+      "answer": "现有检索到的原文不足以回答该问题。\n\n建议：① 换用更具体的术语或英文关键词；② 上传相关文献后重试；③ 若为扫描件，请确认已配置 OCR 引擎（Tesseract / PaddleOCR）。"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "avg_coverage": 0.7497,
+    "avg_latency_ms": 10
+  }
+}

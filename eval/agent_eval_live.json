@@ -1,0 +1,236 @@
+{
+  "generated_at": "2026-12-13T13:55:26",
+  "mode": "live",
+  "llm_model": "deepseek-chat",
+  "embedding_mode": "hash",
+  "cases": [
+    {
+      "id": "ms_defects4j",
+      "question": "What mutation score does MTP report on Defects4J?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.8,
+      "unknown_citations": [],
+      "steps_done": 3,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 10,
+      "latency_ms": 7520,
+      "keyword_hits": [
+        "0.81"
+      ],
+      "expected_keywords": [
+        "0.81"
+      ],
+      "answer": "**MTP 在 Defects4J 上报告的 mutation score**\n\n- MTP 在 Defects4J 的 12 个真实项目上报告的 mutation score 为 **0.81**，且仅执行原始测试套件的 34% [S1]。\n- 同一结果在实验章节中表述为：MTP 在 Defects4J 上以 34% 的预算（budget）取得 mutation score 0.81，而基于覆盖率的基线为 0.69，随机排序为 0.52 [S3]。\n\n**需要注意的口径差异**\n\n- 摘要给出的 0.81 对应 34% 的执行比例 [S1]；而实验章节的 Table 1 标题写的是“at a 40% execution budget”（40% 执行预算）[S2]。原文未说明这两处预算口径（34% 与 40%）之间的关系，因此不宜将二者直接等同。\n- Table 1 中逐项目的 MS 值为：Lang 0.83、Chart 0.79、Closure 0.81、Math 0.82 [S2][S3]；这些是分项目数值，并非 0.81 这一总体报告值的直接分解，原文未给出总体值的聚合方式。"
+    },
+    {
+      "id": "budget_ratio",
+      "question": "What percentage of the original test suite does MTP execute?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.667,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 9,
+      "latency_ms": 4645,
+      "keyword_hits": [
+        "34%"
+      ],
+      "expected_keywords": [
+        "34%",
+        "34 %"
+      ],
+      "answer": "MTP 仅执行原始测试套件的 34%：\n\n- 摘要指出，MTP 在仅执行原始测试套件 34% 的情况下达到 0.81 的变异得分（\"executing only 34% of the original test suite\"）[S1][S3]。\n- 结论部分以近似表述呼应这一点：MTP \"executes one third of the suite while detecting most faults earlier\" [S7]。\n\n补充说明：实验评估是在 40% 执行预算（\"a 40% execution budget\"）下报告变异得分与 APFD 的 [S6]；而 34% 是摘要中给出的实际执行比例 [S1][S3]。两者含义不同，原文未进一步说明二者的对应关系。"
+    },
+    {
+      "id": "apfd_gain",
+      "question": "How much does APFD improve over coverage-based baselines?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.667,
+      "unknown_citations": [],
+      "steps_done": 3,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 7123,
+      "keyword_hits": [
+        "17.4"
+      ],
+      "expected_keywords": [
+        "17.4"
+      ],
+      "answer": "**APFD 相对覆盖率基线的提升幅度**\n\n- 论文报告，相对覆盖率基线（coverage-based baselines），APFD 平均提升 **17.4%** [S1][S2][S4]。\n- 在规模最大的项目上，APFD 提升为 **23.1%** [S3]。\n\n**需要注意的原文不一致之处**\n\n- 关于 17.4% 这一数值的表述，原文存在不一致：摘要与引言将其表述为 \"improving over coverage-based baselines by 17.4% in average percentage of faults detected (APFD)\" [S1][S2][S4]，而实验章节写作 \"The improvement in APFD is 17.4% on average and 23.1% on the largest project\" [S3]。两处均指向 APFD 指标，但一处将 17.4% 直接系于 APFD 表述，另一处明确为 APFD 的平均提升，措辞略有差异。\n- 此外，[S3] 给出的对照数值为：MTP 在 34% 预算下 mutation score 为 0.81，覆盖率基线为 0.69，随机排序为 0.52 [S3]；这些是 mutation score 而非 APFD，不能直接等同于 APFD 的提升幅度。\n\n**尚缺信息**\n\n- 现有原文未给出 APFD 的绝对数值（仅给出相对提升百分比），也未说明 17.4% 是相对提升还是绝对百分点差异，因此无法据此换算 APFD 的具体取值。"
+    },
+    {
+      "id": "mutation_tool",
+      "question": "Which tool is used to generate mutants in the method section?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.667,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 4146,
+      "keyword_hits": [
+        "PIT"
+      ],
+      "expected_keywords": [
+        "PIT"
+      ],
+      "answer": "根据方法部分的原文，生成变异体（mutants）所使用的工具是 **PIT**。\n\n- 原文表述为：“For each impacted class, we generate mutants with the PIT tool and compute the mutation score of every test case.” [S1]\n- 参考文献列表中亦列出该工具：“PIT: A Practical Mutation Testing Tool for Java. In Proc. ISSTA, 2016.” [S2]\n\n需注意：原文仅说明在方法中使用 PIT 生成变异体 [S1]，未在该处给出 PIT 的版本号或具体配置参数，因此这些信息现有原文不足以回答。"
+    },
+    {
+      "id": "three_stages",
+      "question": "What are the three stages of the MTP approach?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.75,
+      "unknown_citations": [],
+      "steps_done": 3,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 5615,
+      "keyword_hits": [
+        "change-impact",
+        "mutation",
+        "budgeted"
+      ],
+      "expected_keywords": [
+        "change-impact",
+        "mutation",
+        "budgeted"
+      ],
+      "answer": "MTP 方法包含三个阶段，依次为：\n\n1. **变更影响分析（change-impact analysis）**：给定一次提交（commit），首先通过静态调用图可达性（static call-graph reachability）计算受影响的类集合 [S2]。\n2. **变异感知评分（mutation-aware scoring）**：按变异感知分数对测试排序，该分数在每次构建后增量更新 [S5]。\n3. **预算化调度（budgeted scheduling）** [S2]。\n\n原文表述为：「MTP operates in three stages: change-impact analysis, mutation-aware scoring, and budgeted scheduling.」[S2]\n\n补充说明：摘要中亦指出 MTP 将变更影响分析与轻量级学习排序模型相结合，并在构建流水线内运行、无需额外基础设施 [S1]；结论部分则说明其按变异感知分数排序回归测试，并执行三分之一的测试套件 [S6]。但 <SOURCES> 未给出第三阶段「budgeted scheduling」的具体调度算法细节，若需该层面的信息，现有原文不足以回答。"
+    },
+    {
+      "id": "table_to_tikz",
+      "question": "Convert the table in this paper to TikZ.",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.0,
+      "unknown_citations": [],
+      "steps_done": 4,
+      "steps_error": 0,
+      "artifacts": [
+        "tikz"
+      ],
+      "sources": 10,
+      "latency_ms": 6579,
+      "keyword_hits": [],
+      "expected_keywords": [],
+      "answer": "现有检索到的原文不足以回答该问题。\n\n建议：① 换用更具体的术语或英文关键词；② 上传相关文献后重试；③ 若为扫描件，请确认已配置 OCR 引擎（Tesseract / PaddleOCR）。\n\n缺失信息：论文中表格的具体内容（如各列数据、行列结构）未以可转换为 TikZ 的完整形式给出，仅提供了部分数值。\n\n> 已生成可视化产物：tikz（见右侧产物面板，可直接复制 Mermaid / TikZ 源码）。"
+    },
+    {
+      "id": "version_diff",
+      "question": "Are these submissions the same paper? What changed between versions?",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.0,
+      "unknown_citations": [],
+      "steps_done": 6,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 4886,
+      "keyword_hits": [
+        "future work"
+      ],
+      "expected_keywords": [
+        "future work",
+        "reference",
+        "version"
+      ],
+      "answer": "现有检索到的原文不足以回答该问题。\n\n建议：① 换用更具体的术语或英文关键词；② 上传相关文献后重试；③ 若为扫描件，请确认已配置 OCR 引擎（Tesseract / PaddleOCR）。\n\n缺失信息：缺少投稿版本信息及版本间差异的证据\n\n**Agent 结构化洞察**\n- 扫描 2 篇，识别 1 个同源副本。\n- 主版本《Mutation-Guided Test Prioritization for Evolving …》存在 1 个同源副本。\n- 与《Mutation-Guided Test Prioritization for…》的差异：参考文献 -3 条；缺失章节：7 Future Work"
+    },
+    {
+      "id": "future_work",
+      "question": "Extract and deduplicate the future work statements in these papers.",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 1.0,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 8,
+      "latency_ms": 9032,
+      "keyword_hits": [
+        "python",
+        "mutmut",
+        "flaky"
+      ],
+      "expected_keywords": [
+        "python",
+        "mutmut",
+        "flaky"
+      ],
+      "answer": "## 未来工作陈述（提取与去重）\n\n### 一、提取到的原始陈述\n\n1. **不稳定测试感知的调度（flaky-test-aware scheduling）**：原文表述为「We also leave the study of flaky-test-aware scheduling to future work.」[S1][S3]。该陈述在 [S1]（第 6 节 Conclusion）与 [S3]（第 7 节 Future Work）中重复出现，措辞完全一致。\n\n### 二、去重结果\n\n去重后仅保留 **1 条**独立未来工作陈述：\n\n- **不稳定测试感知的调度研究**：将 flaky-test-aware scheduling（对不稳定测试具有感知能力的测试调度）留待未来工作 [S1][S3]。\n\n### 三、说明与局限\n\n- 在现有 <SOURCES> 中，仅检索到上述一条未来工作陈述；[S2]、[S4]、[S5]、[S6]、[S7]、[S8] 均未包含未来工作相关内容 [S2][S4][S5][S6][S7][S8]。\n- 需注意：[S1] 与 [S3] 标注的页码不同（分别为 p.2 与 p.1），但文本完全相同，故按内容去重为一条 [S1][S3]。\n- 若需确认该论文是否还有其他未来工作方向（例如 [S2] 中提及的学习型排序方法的长历史依赖、对不稳定测试的敏感性问题是否被作者列为后续工作），现有检索到的原文不足以回答，还缺该论文完整正文（尤其是 Future Work 与 Discussion 章节全文）的信息 [S2][S3]。\n\n**Agent 结构化洞察**\n- 共提炼 4 条，聚类为 4 个研究方向。\n- [p.1] 将 MTP 扩展到使用 mutmut 的 Python 项目。\n- [p.1] 评估 ranking model 的 cross-language transfer。\n- [p.1] 研究 flaky-test-aware scheduling（对 flaky test 感知的调度）机制。"
+    },
+    {
+      "id": "graph_bridge",
+      "question": "Build the citation graph and tell me which reference is the bridge paper.",
+      "scope": "all",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.0,
+      "unknown_citations": [],
+      "steps_done": 1,
+      "steps_error": 0,
+      "artifacts": [
+        "graph"
+      ],
+      "sources": 8,
+      "latency_ms": 4969,
+      "keyword_hits": [
+        "pagerank",
+        "bridge"
+      ],
+      "expected_keywords": [
+        "citation",
+        "pagerank",
+        "betweenness",
+        "reference",
+        "bridge"
+      ],
+      "answer": "现有检索到的原文不足以回答该问题。\n\n建议：① 换用更具体的术语或英文关键词；② 上传相关文献后重试；③ 若为扫描件，请确认已配置 OCR 引擎（Tesseract / PaddleOCR）。\n\n缺失信息：各参考文献之间的引用关系（谁引用了谁），以及“bridge paper”的判定标准\n\n**Agent 结构化洞察**\n- 本次图谱覆盖 2 篇种子论文、10 篇参考文献，共 20 条引用关系。\n- PageRank 最高的种子文献：《Mutation-Guided Test Prioritization for Evolving Java Proje…》（0.0861，角色：跨领域枢纽）。\n- 共被引次数最多的基石文献：《Prioritizing Test Cases for Regression …》(被引 2 次)；《Defects4J: A Database of Existing Faults》(被引 2 次)；《PIT: A Practical Mutation Testing Tool …》(被引 2 次)，可作为领域必读入口。\n\n> 已生成可视化产物：graph（见右侧产物面板，可直接复制 Mermaid / TikZ 源码）。"
+    },
+    {
+      "id": "refusal_unknown",
+      "question": "What is the stock price of Example University in 2026?",
+      "scope": "single",
+      "passed": true,
+      "reason": "",
+      "coverage": 0.0,
+      "unknown_citations": [],
+      "steps_done": 2,
+      "steps_error": 0,
+      "artifacts": [],
+      "sources": 0,
+      "latency_ms": 4146,
+      "keyword_hits": [],
+      "expected_keywords": [],
+      "answer": "现有检索到的原文不足以回答该问题。\n\n建议：① 换用更具体的术语或英文关键词；② 上传相关文献后重试；③ 若为扫描件，请确认已配置 OCR 引擎（Tesseract / PaddleOCR）。"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "avg_coverage": 0.4551,
+    "avg_latency_ms": 5866
+  }
+}

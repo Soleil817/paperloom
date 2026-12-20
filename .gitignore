@@ -1,0 +1,33 @@
+# ---- 敏感信息 ----
+.env
+.env.local
+.env.*.local
+.streamlit/secrets.toml
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- 运行时数据（论文库、向量、缓存）----
+backend/data/
+*.npy
+*.log
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+frontend/.next/
+frontend/node_modules/
+*.tsbuildinfo
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
